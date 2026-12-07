@@ -1,0 +1,20 @@
+name: Renomear portfolio para index
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Renomear arquivo para index.html
+        run: |
+          git mv portfolio-instagram.html index.html
+          git config user.name "doggaum"
+          git config user.email "douglasfotografiarj@gmail.com"
+          git commit -m "Renomear portfolio-instagram.html para index.html"
+          git push
